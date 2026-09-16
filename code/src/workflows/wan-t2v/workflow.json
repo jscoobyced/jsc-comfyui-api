@@ -7,22 +7,10 @@
       "sampler_name": "uni_pc",
       "scheduler": "simple",
       "denoise": 1,
-      "model": [
-        "48",
-        0
-      ],
-      "positive": [
-        "6",
-        0
-      ],
-      "negative": [
-        "7",
-        0
-      ],
-      "latent_image": [
-        "40",
-        0
-      ]
+      "model": ["48", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["40", 0]
     },
     "class_type": "KSampler",
     "_meta": {
@@ -32,10 +20,7 @@
   "6": {
     "inputs": {
       "text": "Foreground:  Zeus greek god, full body, holding a thunder bolt and walking forward\nBackground: fantasy world\nStyle: dnd, dungeons & dragons, fantasy. epic, intrisic details",
-      "clip": [
-        "38",
-        0
-      ]
+      "clip": ["38", 0]
     },
     "class_type": "CLIPTextEncode",
     "_meta": {
@@ -45,10 +30,7 @@
   "7": {
     "inputs": {
       "text": "Overexposure, static, blurred details, subtitles, paintings, pictures, still, overall gray, worst quality, low quality, JPEG compression residue, ugly, mutilated, redundant fingers, poorly painted hands, poorly painted faces, deformed, disfigured, deformed limbs, fused fingers, cluttered background, three legs, a lot of people in the background, upside down",
-      "clip": [
-        "38",
-        0
-      ]
+      "clip": ["38", 0]
     },
     "class_type": "CLIPTextEncode",
     "_meta": {
@@ -57,14 +39,8 @@
   },
   "8": {
     "inputs": {
-      "samples": [
-        "3",
-        0
-      ],
-      "vae": [
-        "39",
-        0
-      ]
+      "samples": ["3", 0],
+      "vae": ["39", 0]
     },
     "class_type": "VAEDecode",
     "_meta": {
@@ -116,10 +92,7 @@
   "48": {
     "inputs": {
       "shift": 8,
-      "model": [
-        "37",
-        0
-      ]
+      "model": ["37", 0]
     },
     "class_type": "ModelSamplingSD3",
     "_meta": {
@@ -138,10 +111,7 @@
       "trim_to_audio": false,
       "pingpong": false,
       "save_output": true,
-      "images": [
-        "8",
-        0
-      ]
+      "images": ["8", 0]
     },
     "class_type": "VHS_VideoCombine",
     "_meta": {

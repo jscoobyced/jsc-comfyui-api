@@ -1,0 +1,80 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "juggernaut-xl-v11.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint"
+    }
+  },
+  "2": {
+    "inputs": {
+      "text": "a cute and funny realistic labrador, laying down on a couch, photorealistic pet photography, adorable expressive face, natural realistic fur, detailed eyes, realistic nose and paws, natural anatomy, charming personality, candid moment, humorous situation, professional photography, soft natural light, realistic colors, shallow depth of field, 85mm lens, high detail, lifelike, wholesome, visually appealing",
+      "clip": ["1", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "cartoon, illustration, painting, drawing, CGI, 3d render, plastic fur, deformed dog, bad anatomy, malformed paws, extra legs, extra paws, duplicate dog, mutated face, distorted eyes, crossed eyes, human hands, text, watermark, logo, blurry, low resolution, oversaturated, unnatural fur",
+      "clip": ["1", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "4": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "5": {
+    "inputs": {
+      "seed": 464786784630773,
+      "steps": 30,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": ["1", 0],
+      "positive": ["2", 0],
+      "negative": ["3", 0],
+      "latent_image": ["4", 0]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "6": {
+    "inputs": {
+      "samples": ["5", 0],
+      "vae": ["1", 2]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "CuteFunnyDogs",
+      "images": ["6", 0]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

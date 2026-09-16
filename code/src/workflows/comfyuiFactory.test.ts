@@ -1,6 +1,7 @@
 import { WorkflowNames } from '../models/workflow';
 import barbieFluxExpected from './barbie-flux/workflow.json';
 import { getWorkflowData } from './comfyuiFactory';
+import doggyJgntExpected from './doggy-jgnt/workflow.json';
 import fluxDevExpected from './flux-dev/workflow.json';
 import fluxSchnellExpected from './flux-schnell/workflow.json';
 import sdExpected from './stable-diffusion/workflow.json';
@@ -42,6 +43,11 @@ describe('comfyuiFactory', () => {
   it('should return the correct Barbie Flux workflow data', () => {
     const actual = getWorkflowData(WorkflowNames.BARBIE_FLUX).prompt;
     expect(actual).toEqual(barbieFluxExpected);
+  });
+
+  it('should return the correct Doggy Jgnt workflow data', () => {
+    const actual = getWorkflowData(WorkflowNames.DOGGY_JGNT).prompt;
+    expect(actual).toEqual(doggyJgntExpected);
   });
 
   it('should throw an error for unknown workflow names', () => {

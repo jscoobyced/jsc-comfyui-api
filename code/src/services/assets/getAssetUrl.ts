@@ -17,28 +17,30 @@ export const getAssetUrl = (
       const output = data.outputs;
       for (const key in output) {
         if (assetType === AssetType.IMAGE && 'images' in output[key]) {
-        const images = output[key].images;
-        for (const image of images) {
-          const filename = encodeURIComponent(image.filename);
-          const subfolder = image.subFolder
-            ? encodeURIComponent(image.subFolder)
-            : '';
-          const type = image.type ? encodeURIComponent(image.type) : '';
-          const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
-          log(`Found asset ${path} for UUID ${assetUuid}`);
-          return path;
+          const images = output[key].images;
+          for (const image of images) {
+            const filename = encodeURIComponent(image.filename);
+            const subfolder = image.subFolder
+              ? encodeURIComponent(image.subFolder)
+              : '';
+            const type = image.type ? encodeURIComponent(image.type) : '';
+            const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
+            log(`Found asset ${path} for UUID ${assetUuid}`);
+            return path;
+          }
+        } else if (assetType === AssetType.VIDEO && 'gifs' in output[key]) {
+          const gifs = output[key].gifs;
+          for (const gif of gifs) {
+            const filename = encodeURIComponent(gif.filename);
+            const subfolder = gif.subFolder
+              ? encodeURIComponent(gif.subFolder)
+              : '';
+            const type = gif.type ? encodeURIComponent(gif.type) : '';
+            const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
+            log(`Found asset ${path} for UUID ${assetUuid}`);
+            return path;
+          }
         }
-      } else if (assetType === AssetType.VIDEO && 'gifs' in output[key]) {
-        const gifs = output[key].gifs;
-        for (const gif of gifs) {
-          const filename = encodeURIComponent(gif.filename);
-          const subfolder = gif.subFolder ? encodeURIComponent(gif.subFolder) : '';
-          const type = gif.type ? encodeURIComponent(gif.type) : '';
-          const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
-          log(`Found asset ${path} for UUID ${assetUuid}`);
-          return path;
-        }
-      }
       }
     }
   }

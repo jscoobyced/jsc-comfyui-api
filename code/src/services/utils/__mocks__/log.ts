@@ -1,3 +1,4 @@
 export const log = (...messages: (string | number)[]) => {
-  void messages;
+  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+  messages;
 };

@@ -2,9 +2,9 @@ import {
   Request as ExpressRequest,
   Response as ExpressResponse,
 } from 'express';
+import { AssetType } from '../models/asset';
 import * as getAsset from '../services/assets/getAsset';
 import { getAssetRoute } from './getAssetRoute';
-import { AssetType } from '../models/asset';
 
 jest.mock('../services/utils/log');
 const getAssetSpy = jest.spyOn(getAsset, 'getAsset');

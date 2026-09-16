@@ -31,7 +31,7 @@ export interface Meta {
   title: string;
 }
 
-export type InputsType = Record<string, object | string | number>;
+export type InputsType = Record<string, object | string | number | boolean>;
 
 export interface ClassType {
   inputs: InputsType;
@@ -57,5 +57,6 @@ export enum WorkflowNames {
   WAN_T2V = 'wan-t2v',
   WOMAN_DRAGON = 'woman-dragon',
   BARBIE_FLUX = 'barbie-flux',
+  DOGGY_JGNT = 'doggy-jgnt',
   OTHER = 'other',
 }

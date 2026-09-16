@@ -1,10 +1,10 @@
-import { sampleHistoryData, sampleAssetUuid } from '../../models/history';
+import { AssetType } from '../../models/asset';
+import { sampleAssetUuid, sampleHistoryData } from '../../models/history';
 import { QueueData } from '../../models/queue';
-import * as getHistory from './getHistory';
 import * as getAssetUrl from './getAssetUrl';
+import * as getHistory from './getHistory';
 import * as getQueue from './getQueue';
 import { getStatus } from './getStatus';
-import { AssetType } from '../../models/asset';
 
 jest.mock('../utils/log');
 

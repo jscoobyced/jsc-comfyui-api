@@ -1,8 +1,8 @@
 import { AssetType, StatusResponse } from '../../models/asset';
 import { QueueData } from '../../models/queue';
 import { log } from '../utils/log';
-import { getHistory } from './getHistory';
 import { getAssetUrl } from './getAssetUrl';
+import { getHistory } from './getHistory';
 import { getQueue } from './getQueue';
 
 const checkQueue = (imageUUID: string, queueData: QueueData[]) => {

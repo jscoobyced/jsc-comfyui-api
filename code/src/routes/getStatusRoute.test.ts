@@ -108,7 +108,6 @@ describe('getVideoStatusRoute', () => {
     mockStatus.mockClear();
   });
 
-
   it('should return 200 if input is not in correct format and video is ready', async () => {
     getStatusSpy.mockResolvedValue({ ready: true });
 

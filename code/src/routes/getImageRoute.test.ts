@@ -1,7 +1,7 @@
-import { getImageRoute } from './getImageRoute';
-import { getAssetRoute } from './getAssetRoute';
 import type { Request, Response } from 'express';
 import { AssetType } from '../models/asset';
+import { getAssetRoute } from './getAssetRoute';
+import { getImageRoute } from './getImageRoute';
 
 jest.mock('./getAssetRoute');
 

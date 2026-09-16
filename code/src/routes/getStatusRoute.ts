@@ -2,31 +2,31 @@ import {
   Request as ExpressRequest,
   Response as ExpressResponse,
 } from 'express';
+import { AssetType } from '../models/asset';
 import { getStatus } from '../services/assets/getStatus';
 import { log } from '../services/utils/log';
-import { AssetType } from '../models/asset';
 
 export const getImageStatusRoute = async (
   request: ExpressRequest,
-  response: ExpressResponse
+  response: ExpressResponse,
 ) => {
-  await getStatusRoute(request, response, AssetType.IMAGE)
-}
+  await getStatusRoute(request, response, AssetType.IMAGE);
+};
 
 export const getVideoStatusRoute = async (
   request: ExpressRequest,
-  response: ExpressResponse
+  response: ExpressResponse,
 ) => {
-  await getStatusRoute(request, response, AssetType.VIDEO)
-}
+  await getStatusRoute(request, response, AssetType.VIDEO);
+};
 
 const getStatusRoute = async (
   request: ExpressRequest,
   response: ExpressResponse,
-  assetType: AssetType
+  assetType: AssetType,
 ) => {
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  const assetUUID = request.params?.id;
+  const assetUUID: string = request.params?.id as unknown as string;
   // Check params is a UUID format
   if (
     !assetUUID ||

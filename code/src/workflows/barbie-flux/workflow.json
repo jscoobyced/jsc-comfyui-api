@@ -13,10 +13,7 @@
   "6": {
     "inputs": {
       "text": "A glamorous Barbie doll woman standing elegantly in the center of a grand royal ballroom. She is wearing an opulent Renaissance-style gown in deep royal blue velvet, adorned with intricate gold embroidery, pearls, and delicate lace details. The dress features a structured corset bodice, wide flowing skirt, and long, draped sleeves. Her posture is poised and regal, with a soft, confident expression.\n\nThe ballroom is majestic, with high vaulted ceilings, crystal chandeliers casting warm golden light, polished marble floors reflecting the surroundings, and tall arched windows revealing a twilight sky. Ornate frescoes and gilded moldings decorate the walls, enhancing the sense of luxury and historical richness.\n\nSoft cinematic lighting, shallow depth of field, ultra-detailed textures, realistic skin tones, and subtle fabric reflections. The atmosphere feels elegant and timeless, with a slight glow around the subject. Shot as if on a high-end full-frame camera, 85mm lens, f/1.8, ultra high resolution, 8k, hyper-realistic.",
-      "clip": [
-        "11",
-        0
-      ]
+      "clip": ["11", 0]
     },
     "class_type": "CLIPTextEncode",
     "_meta": {
@@ -25,14 +22,8 @@
   },
   "8": {
     "inputs": {
-      "samples": [
-        "13",
-        0
-      ],
-      "vae": [
-        "10",
-        0
-      ]
+      "samples": ["13", 0],
+      "vae": ["10", 0]
     },
     "class_type": "VAEDecode",
     "_meta": {
@@ -42,10 +33,7 @@
   "9": {
     "inputs": {
       "filename_prefix": "ComfyUI",
-      "images": [
-        "8",
-        0
-      ]
+      "images": ["8", 0]
     },
     "class_type": "SaveImage",
     "_meta": {
@@ -85,26 +73,11 @@
   },
   "13": {
     "inputs": {
-      "noise": [
-        "25",
-        0
-      ],
-      "guider": [
-        "22",
-        0
-      ],
-      "sampler": [
-        "16",
-        0
-      ],
-      "sigmas": [
-        "17",
-        0
-      ],
-      "latent_image": [
-        "5",
-        0
-      ]
+      "noise": ["25", 0],
+      "guider": ["22", 0],
+      "sampler": ["16", 0],
+      "sigmas": ["17", 0],
+      "latent_image": ["5", 0]
     },
     "class_type": "SamplerCustomAdvanced",
     "_meta": {
@@ -125,10 +98,7 @@
       "scheduler": "simple",
       "steps": 20,
       "denoise": 1,
-      "model": [
-        "26",
-        0
-      ]
+      "model": ["26", 0]
     },
     "class_type": "BasicScheduler",
     "_meta": {
@@ -137,14 +107,8 @@
   },
   "22": {
     "inputs": {
-      "model": [
-        "26",
-        0
-      ],
-      "conditioning": [
-        "6",
-        0
-      ]
+      "model": ["26", 0],
+      "conditioning": ["6", 0]
     },
     "class_type": "BasicGuider",
     "_meta": {
@@ -164,10 +128,7 @@
     "inputs": {
       "lora_name": "Barbie+Style.safetensors",
       "strength_model": 1,
-      "model": [
-        "12",
-        0
-      ]
+      "model": ["12", 0]
     },
     "class_type": "LoraLoaderModelOnly",
     "_meta": {

@@ -1,8 +1,8 @@
 import { AssetResponse, AssetType } from '../../models/asset';
 import { log } from '../utils/log';
 import { downloadAsset } from './downloadAsset';
-import { getHistory } from './getHistory';
 import { getAssetUrl } from './getAssetUrl';
+import { getHistory } from './getHistory';
 
 export const getAsset = async (
   assetUUID: string,

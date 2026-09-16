@@ -1,6 +1,11 @@
-import { HistoryImages, HistoryVideos, sampleHistoryData, sampleAssetUuid } from '../../models/history';
-import { getAssetUrl } from './getAssetUrl';
 import { AssetType } from '../../models/asset';
+import {
+  HistoryImages,
+  HistoryVideos,
+  sampleAssetUuid,
+  sampleHistoryData,
+} from '../../models/history';
+import { getAssetUrl } from './getAssetUrl';
 
 jest.mock('../utils/log');
 
@@ -37,7 +42,6 @@ describe('getAssetUrl', () => {
     );
     expect(result).toBe('/api/view?filename=filename.mp4&subfolder=&type=temp');
   });
-
 
   it('should return the correct video URL when historyData contains valid data and a folder', () => {
     const historyData = sampleHistoryData;
