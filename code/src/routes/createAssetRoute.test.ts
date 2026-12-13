@@ -24,7 +24,7 @@ describe('createAssetRoute', () => {
   it('should return 400 if input is not in correct format', async () => {
     const request = {
       body: {},
-    } as ExpressRequest;
+    } as unknown as ExpressRequest;
     const response = {
       status: mockStatus,
     } as unknown as ExpressResponse;

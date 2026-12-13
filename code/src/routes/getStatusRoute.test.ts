@@ -28,7 +28,7 @@ describe('getImageStatusRoute', () => {
   it('should return 400 if there is no "id" parameter', async () => {
     const request = {
       body: {},
-    } as ExpressRequest;
+    } as unknown as ExpressRequest;
     const response = {
       status: mockStatus,
     } as unknown as ExpressResponse;

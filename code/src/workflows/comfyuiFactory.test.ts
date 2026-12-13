@@ -57,7 +57,7 @@ describe('comfyuiFactory', () => {
 
   it('should throw an error for unknown workflow names', () => {
     try {
-      getWorkflowData('unknown' as WorkflowNames);
+      getWorkflowData('unknown' as unknown as WorkflowNames);
     } catch (e) {
       expect((e as Error).message).toBe('Unknown workflow name: unknown');
     }
