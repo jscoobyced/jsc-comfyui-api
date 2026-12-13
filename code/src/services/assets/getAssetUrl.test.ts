@@ -1,9 +1,9 @@
 import { AssetType } from '../../models/asset';
 import {
-  HistoryImages,
   HistoryVideos,
   sampleAssetUuid,
-  sampleHistoryData,
+  sampleImageHistoryData,
+  sampleVideoHistoryData,
 } from '../../models/history';
 import { getAssetUrl } from './getAssetUrl';
 
@@ -12,7 +12,7 @@ jest.mock('../utils/log');
 describe('getAssetUrl', () => {
   it('should return the correct image URL when historyData contains valid data', () => {
     const result = getAssetUrl(
-      sampleHistoryData,
+      sampleImageHistoryData,
       '86ee4289-0b56-42ca-8f52-d6ed180ed99f',
       AssetType.IMAGE,
     );
@@ -20,8 +20,8 @@ describe('getAssetUrl', () => {
   });
 
   it('should return the correct image URL when historyData contains valid data and a folder', () => {
-    const historyData = sampleHistoryData;
-    const images = historyData[sampleAssetUuid].outputs['123'] as HistoryImages;
+    const historyData = sampleImageHistoryData;
+    const images = historyData[sampleAssetUuid].outputs['123'];
     images.images[0].subFolder = 'folder';
     images.images[0].type = '';
     const result = getAssetUrl(
@@ -36,7 +36,7 @@ describe('getAssetUrl', () => {
 
   it('should return the correct video URL when historyData contains valid data', () => {
     const result = getAssetUrl(
-      sampleHistoryData,
+      sampleVideoHistoryData,
       '86ee4289-0b56-42ca-8f52-d6ed180ed99f',
       AssetType.VIDEO,
     );
@@ -44,10 +44,10 @@ describe('getAssetUrl', () => {
   });
 
   it('should return the correct video URL when historyData contains valid data and a folder', () => {
-    const historyData = sampleHistoryData;
-    const gifs = historyData[sampleAssetUuid].outputs['123'] as HistoryVideos;
-    gifs.gifs[0].subFolder = 'folder';
-    gifs.gifs[0].type = '';
+    const historyData = sampleVideoHistoryData;
+    const videos = historyData[sampleAssetUuid].outputs['123'] as HistoryVideos;
+    videos.images[0].subFolder = 'folder';
+    videos.images[0].type = '';
     const result = getAssetUrl(
       historyData,
       '86ee4289-0b56-42ca-8f52-d6ed180ed99f',
@@ -60,7 +60,7 @@ describe('getAssetUrl', () => {
 
   it('should return no image URL when historyData contains invlaid UUID', () => {
     const result = getAssetUrl(
-      sampleHistoryData,
+      sampleImageHistoryData,
       '86ee4289-0b56-42ca-8f52-d6ed180ed99e',
       AssetType.IMAGE,
     );

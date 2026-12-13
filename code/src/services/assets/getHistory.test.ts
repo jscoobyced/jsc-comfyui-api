@@ -1,4 +1,4 @@
-import { sampleHistoryData } from '../../models/history';
+import { sampleImageHistoryData } from '../../models/history';
 import { getHistory } from './getHistory';
 
 describe('getHistory', () => {
@@ -20,7 +20,7 @@ describe('getHistory', () => {
   });
 
   it('should return history data', async () => {
-    const expected = sampleHistoryData;
+    const expected = sampleImageHistoryData;
     jest.spyOn(global, 'fetch').mockImplementation(
       jest.fn(() =>
         Promise.resolve({

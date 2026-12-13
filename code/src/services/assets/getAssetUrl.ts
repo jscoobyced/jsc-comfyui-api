@@ -28,14 +28,14 @@ export const getAssetUrl = (
             log(`Found asset ${path} for UUID ${assetUuid}`);
             return path;
           }
-        } else if (assetType === AssetType.VIDEO && 'gifs' in output[key]) {
-          const gifs = output[key].gifs;
-          for (const gif of gifs) {
-            const filename = encodeURIComponent(gif.filename);
-            const subfolder = gif.subFolder
-              ? encodeURIComponent(gif.subFolder)
+        } else if (assetType === AssetType.VIDEO && 'animated' in output[key]) {
+          const videos = output[key].images;
+          for (const video of videos) {
+            const filename = encodeURIComponent(video.filename);
+            const subfolder = video.subFolder
+              ? encodeURIComponent(video.subFolder)
               : '';
-            const type = gif.type ? encodeURIComponent(gif.type) : '';
+            const type = video.type ? encodeURIComponent(video.type) : '';
             const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
             log(`Found asset ${path} for UUID ${assetUuid}`);
             return path;

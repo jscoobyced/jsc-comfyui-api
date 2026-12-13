@@ -1,5 +1,5 @@
 import { AssetType } from '../../models/asset';
-import { sampleAssetUuid, sampleHistoryData } from '../../models/history';
+import { sampleAssetUuid, sampleImageHistoryData } from '../../models/history';
 import * as downloadAsset from './downloadAsset';
 import { getAsset } from './getAsset';
 import * as getAssetUrl from './getAssetUrl';
@@ -29,7 +29,7 @@ describe('getImage', () => {
   it('should return ready if there is an image in the history', async () => {
     process.env.COMFYUI_URL = 'http://localhost';
 
-    getHistorySpy.mockResolvedValue(sampleHistoryData);
+    getHistorySpy.mockResolvedValue(sampleImageHistoryData);
     getAssetUrlSpy.mockReturnValue('/valid/url');
     downloadAssetSpy.mockResolvedValue(new ArrayBuffer());
     const result = await getAsset(sampleAssetUuid, AssetType.IMAGE);

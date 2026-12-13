@@ -1,5 +1,5 @@
 import { AssetType } from '../../models/asset';
-import { sampleAssetUuid, sampleHistoryData } from '../../models/history';
+import { sampleAssetUuid, sampleImageHistoryData } from '../../models/history';
 import { QueueData } from '../../models/queue';
 import * as getAssetUrl from './getAssetUrl';
 import * as getHistory from './getHistory';
@@ -44,7 +44,7 @@ describe('getStatus', () => {
       queue_running: [],
     });
 
-    getHistorySpy.mockResolvedValue(sampleHistoryData);
+    getHistorySpy.mockResolvedValue(sampleImageHistoryData);
     getAssetUrlSpy.mockReturnValue('/valid/url');
     const result = await getStatus(sampleAssetUuid, AssetType.IMAGE);
     expect(result).toEqual({ ready: true });

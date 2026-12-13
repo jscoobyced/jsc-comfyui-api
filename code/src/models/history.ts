@@ -9,7 +9,8 @@ export interface HistoryImages {
 }
 
 export interface HistoryVideos {
-  gifs: HistoryOutput[];
+  images: HistoryOutput[];
+  animated: boolean[];
 }
 
 export interface HistoryStatus {
@@ -37,7 +38,7 @@ export interface HistoryRecord {
 export type HistoryData = Record<string, HistoryRecord>;
 
 export const sampleAssetUuid = '86ee4289-0b56-42ca-8f52-d6ed180ed99f';
-export const sampleHistoryData: HistoryData = {
+export const sampleImageHistoryData: HistoryData = {
   '86ee4289-0b56-42ca-8f52-d6ed180ed99f': {
     outputs: {
       '123': {
@@ -48,13 +49,37 @@ export const sampleHistoryData: HistoryData = {
             type: 'temp',
           },
         ],
-        gifs: [
+      },
+    },
+    prompt: {},
+    status: {
+      status_str: '',
+      completed: true,
+      messages: [],
+    },
+    meta: {
+      '123': {
+        node_id: '',
+        display_node: '',
+        parent_node: '',
+        real_node_id: '',
+      },
+    },
+  },
+};
+
+export const sampleVideoHistoryData: HistoryData = {
+  '86ee4289-0b56-42ca-8f52-d6ed180ed99f': {
+    outputs: {
+      '123': {
+        images: [
           {
             filename: 'filename.mp4',
             subFolder: '',
             type: 'temp',
           },
         ],
+        animated: [true],
       },
     },
     prompt: {},
