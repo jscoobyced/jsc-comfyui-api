@@ -9,3 +9,9 @@ export interface StatusResponse {
 }
 
 export type AssetResponse = boolean | ArrayBuffer;
+
+export interface AssetFileData {
+  filename: string;
+  subFolder: string;
+  type: string;
+}

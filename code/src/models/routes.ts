@@ -7,6 +7,7 @@ export enum Routes {
   IMAGE_GET = `/image/get/:id`,
   VIDEO = '/video',
   VIDEO_GET = `/video/get/:id`,
+  ASSET_DATA = `/asset/data/:id`,
 }
 
 export enum ComfyUIEndpoints {
