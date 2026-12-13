@@ -11,11 +11,11 @@ export const TwoImagesToVideoNodes: WorkflowIndexes = {
   },
   width: {
     key: 'width',
-    value: 5,
+    value: 0,
   },
   height: {
     key: 'height',
-    value: 5,
+    value: 0,
   },
   resolution: {
     key: 'megapixels',
