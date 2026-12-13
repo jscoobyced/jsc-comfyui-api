@@ -9,8 +9,8 @@ ARG APP_VERSION ${APP_VERSION}
 RUN apk update && apk upgrade
 RUN npm install -g npm@latest
 RUN npm install -g pnpm@latest-11
-RUN pnpm --dir code install
-RUN pnpm --dir code build
+RUN pnpm --dir . install
+RUN pnpm --dir . build
 
 FROM node:26-alpine
 
