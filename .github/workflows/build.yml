@@ -21,15 +21,20 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
+
+      - name: Install PNPM
+        run: |
+          npm install -g npm@latest
+          npm install -g pnpm@latest-11
 
       - name: Install Dependencies
-        run: yarn --cwd ${{ env.SRC_PATH }} install
+        run: pnpm --dir ${{ env.SRC_PATH }} install
 
       - name: Create tarball
         run: tar -czf ${{ env.IMAGE_NAME }}.tar.gz -C ${{ env.SRC_PATH }} node_modules
@@ -48,12 +53,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
+
+      - name: Install PNPM
+        run: |
+          npm install -g npm@latest
+          npm install -g pnpm@latest-11
 
       - name: Download artifact
         uses: actions/download-artifact@v8
@@ -65,7 +75,7 @@ jobs:
 
       - name: Run ESLint
         run: |
-          yarn --cwd ${{ env.SRC_PATH }} lint
+          pnpm --dir ${{ env.SRC_PATH }} lint
 
   test:
     name: Run tests on source code
@@ -74,12 +84,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
+
+      - name: Install PNPM
+        run: |
+          npm install -g npm@latest
+          npm install -g pnpm@latest-11
 
       - name: Download artifact
         uses: actions/download-artifact@v8
@@ -95,7 +110,7 @@ jobs:
           HAVE_TEST=$(find ${{ env.SRC_PATH }} -name "*.test.ts" | wc -l)
           if [ $HAVE_TEST -ne 0 ];
           then
-            yarn --cwd ${{ env.SRC_PATH }} test --coverage
+            pnpm --dir ${{ env.SRC_PATH }} test --coverage
           fi
           echo "HAVE_TEST=${HAVE_TEST}" > ${{ env.SRC_PATH }}coverage/have_test.txt
 
@@ -113,7 +128,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download artifact
         uses: actions/download-artifact@v8
@@ -126,7 +141,7 @@ jobs:
           cat ${{ env.SRC_PATH }}coverage/have_test.txt >> $GITHUB_ENV
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         if: env.HAVE_TEST != 0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -145,7 +160,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

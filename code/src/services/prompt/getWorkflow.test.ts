@@ -29,4 +29,9 @@ describe('getWorkflow', () => {
   it('should default to FLUX_SCHNELL if an unknown model is provided', () => {
     expect(getModel('unknown')).toBe(WorkflowNames.FLUX_SCHNELL);
   });
+  it('should return the correct workflow for TWO_IMAGES_TO_VIDEO', () => {
+    expect(getModel(WorkflowNames.TWO_IMAGES_TO_VIDEO)).toBe(
+      WorkflowNames.TWO_IMAGES_TO_VIDEO,
+    );
+  });
 });

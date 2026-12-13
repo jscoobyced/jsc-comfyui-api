@@ -21,12 +21,12 @@ build_web() {
     # Install dependencies
     if [ "$RUN_FILES" != "" ]; then
         echo "    📦   Installing dependencies"
-        $DOCKER_COMPOSE run --rm node yarn --cwd /app/ add $RUN_FILES > /dev/null
+        $DOCKER_COMPOSE run --rm node pnpm --dir /app/ add $RUN_FILES > /dev/null
     fi
     # Install dev dependencies
     if [ "$DEV_FILES" != "" ]; then
         echo "    📦   Installing dev dependencies"
-        $DOCKER_COMPOSE run --rm node yarn --cwd /app/ add -D $DEV_FILES > /dev/null
+        $DOCKER_COMPOSE run --rm node pnpm --dir /app/ add -D $DEV_FILES > /dev/null
     fi
 
 }

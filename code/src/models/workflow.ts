@@ -18,6 +18,7 @@ export interface WorkflowIndexes {
   seed: WorkflowIndex;
   width: WorkflowIndex;
   height: WorkflowIndex;
+  resolution?: WorkflowIndex;
 }
 
 export type WorkflowType = Record<string, ClassType>;
@@ -58,5 +59,6 @@ export enum WorkflowNames {
   WOMAN_DRAGON = 'woman-dragon',
   BARBIE_FLUX = 'barbie-flux',
   DOGGY_JGNT = 'doggy-jgnt',
+  TWO_IMAGES_TO_VIDEO = 'two-images-to-video',
   OTHER = 'other',
 }

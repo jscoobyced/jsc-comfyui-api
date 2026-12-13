@@ -14,6 +14,10 @@ export const getModel = (model: string): WorkflowNames => {
       return WorkflowNames.WAN_T2V;
     case WorkflowNames.WOMAN_DRAGON.valueOf():
       return WorkflowNames.WOMAN_DRAGON;
+    case WorkflowNames.WOMAN_DRAGON.valueOf():
+      return WorkflowNames.WOMAN_DRAGON;
+    case WorkflowNames.TWO_IMAGES_TO_VIDEO.valueOf():
+      return WorkflowNames.TWO_IMAGES_TO_VIDEO;
     default:
       return WorkflowNames.FLUX_SCHNELL;
   }

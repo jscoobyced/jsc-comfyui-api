@@ -50,6 +50,11 @@ describe('comfyuiFactory', () => {
     expect(actual).toEqual(doggyJgntExpected);
   });
 
+  it('should return the correct Two Images to Video workflow data', () => {
+    const actual = getWorkflowData(WorkflowNames.TWO_IMAGES_TO_VIDEO).prompt;
+    expect(actual).toBeDefined();
+  });
+
   it('should throw an error for unknown workflow names', () => {
     try {
       getWorkflowData('unknown' as WorkflowNames);

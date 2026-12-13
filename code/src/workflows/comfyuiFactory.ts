@@ -9,6 +9,8 @@ import { FluxSchnellNodes } from './flux-schnell/nodes';
 import fluxSchnellWorkflow from './flux-schnell/workflow.json';
 import { StableDiffusionNodes } from './stable-diffusion/nodes';
 import sdWorkflow from './stable-diffusion/workflow.json';
+import { TwoImagesToVideoNodes } from './two-images-to-video/nodes';
+import twoImagesToVideoWorkflow from './two-images-to-video/workflow.json';
 import { WanI2VNodes } from './wan-i2v/nodes';
 import wanI2VWorkflow from './wan-i2v/workflow.json';
 import { WanT2VNodes } from './wan-t2v/nodes';
@@ -51,6 +53,10 @@ export const getWorkflowData = (name: WorkflowNames): WorkflowData => {
     case WorkflowNames.DOGGY_JGNT:
       workflow = doggyJgntWorkflow;
       indexes = DoggyJgntNodes;
+      break;
+    case WorkflowNames.TWO_IMAGES_TO_VIDEO:
+      workflow = twoImagesToVideoWorkflow;
+      indexes = TwoImagesToVideoNodes;
       break;
     default:
       throw new Error(`Unknown workflow name: ${name}`);

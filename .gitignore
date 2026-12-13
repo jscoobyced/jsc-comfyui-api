@@ -1,6 +1,7 @@
 # Development
 .env
 node_modules
+.pnpm-store
 
 # production
 dist

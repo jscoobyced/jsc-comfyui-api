@@ -1,4 +1,4 @@
-FROM node:25-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 COPY code/ ./
@@ -6,10 +6,13 @@ COPY code/ ./
 ARG APP_NAME ${APP_NAME}
 ARG APP_VERSION ${APP_VERSION}
 
-RUN yarn --cwd code install
-RUN yarn --cwd code build
+RUN apk update && apk upgrade
+RUN npm install -g npm@latest
+RUN npm install -g pnpm@latest-11
+RUN pnpm --dir code install
+RUN pnpm --dir code build
 
-FROM node:25-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 RUN mkdir -p node_modules

@@ -10,4 +10,4 @@ then
 fi
 
 echo "Running tests"
-$DOCKER_COMPOSE run --rm node yarn --cwd /app/ test${WITH_COVERAGE}
+$DOCKER_COMPOSE run --rm node pnpm --dir /app/ test${WITH_COVERAGE}

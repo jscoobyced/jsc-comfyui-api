@@ -1,7 +1,13 @@
-version: "3.8"
 services:
+  build:
+    build:
+      context: ../..
+      dockerfile: etc/docker/Dockerfile.build
+      tags:
+        - jscdroiddev/jsc-comfyui-dev:latest
+
   node:
-    image: node:lts-slim
+    image: jscdroiddev/jsc-comfyui-dev:latest
     user: "${JSC_UID}:${JSC_GID}"
     volumes:
       - "${PWD}/code/:/app/"

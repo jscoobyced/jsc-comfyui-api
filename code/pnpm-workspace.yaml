@@ -1,0 +1,5 @@
+allowBuilds:
+  '@parcel/watcher': true
+permissions:
+  dotenv:
+    skills: true

@@ -1,0 +1,398 @@
+{
+  "2": {
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Ref2VA INT8 / base model",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "3": {
+    "inputs": {
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Ref2V 4-step / matching turbo LoRA",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "shift_video": 12,
+      "shift_audio": 3,
+      "model": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "Video 12 / Audio 3",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "H3 text encoder / confirm the file you installed",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "H3 video VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "7": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "H3 audio VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "10": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler: euler",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1,
+      "model": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "4 steps / simple / denoise 1",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "image": "Kody-studio.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 1 / Female character",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "13": {
+    "inputs": {
+      "image": "ruby-studio-01.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 2 / Male character",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "14": {
+    "inputs": {
+      "audio": "kody-voice.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Audio 1 / Female voice",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "15": {
+    "inputs": {
+      "audio": "ruby-voice.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Audio 2 / Male voice",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "16": {
+    "inputs": {
+      "value": "subject_definitions:\n<Subject 1> is a Labrador in <Picture 1>, preserving its recognizable face and color\n<Audio 1> is the voice-identity reference for <Subject 1> (S1). Preserve his recognizable vocal timbre while generating a new gentle, slightly shy and endearingly hesitant delivery. Do not reuse the source recording's words, background sounds or original emotional delivery.\n<Subject 2> is a tiny little Pinscher in <Picture 2>, preserving its recognizable face\n<Audio 2> is the voice-identity reference for <Subject 2> (S2). Preserve his recognizable vocal timbre while generating a new excited, hyper-active delivery. Do not reuse the source recording's words, background sounds or original emotional delivery.\nbackground: A hallway with a mailbox, a pair of shoes, and a warm lamp on the table.\nTwo comical dogs, both fully visible, speaking to the camera.\n0-3 seconds: <Subject 1> dog looks at the camera, the camera slowly pushes-in towards the dogs face, dogs head, body and legs are visible, the dogs smiles in a smirking way, then <Subject 1> dog speaks: \"\"What do you call a dog that loves books?\"\"\n3-4 seconds: the <Subject 2> dog replies: \"\"A book hound.\"\" and they both suddenly laughs at loud, the camera zoom out\n4-8 seconds: <Subject 1> and <Subject 2>, preserve its facial features and color and hair, The second dog dropped to the ground, rolled his head from side to side, and pressed both paws over his face as he barked softly."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "SHORT DIALOGUE / PROMPT",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "17": {
+    "inputs": {
+      "prompt": [
+        "16",
+        0
+      ],
+      "width": [
+        "59",
+        0
+      ],
+      "height": [
+        "59",
+        1
+      ],
+      "length": [
+        "58",
+        1
+      ],
+      "ref_image_size": "match",
+      "clip": [
+        "5",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ],
+      "audio_vae": [
+        "7",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "12",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ],
+      "ref_audios.ref_audio_0": [
+        "14",
+        0
+      ],
+      "ref_audios.ref_audio_1": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "SHORT DIALOGUE / 158 frames",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "18": {
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "conditioning": [
+        "17",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "SHORT DIALOGUE / guider",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "noise_seed": 504388456718438
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "SHORT DIALOGUE / SEED",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "20": {
+    "inputs": {
+      "noise": [
+        "19",
+        0
+      ],
+      "guider": [
+        "18",
+        0
+      ],
+      "sampler": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "17",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SHORT DIALOGUE / SAMPLER",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "21": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "samples": [
+        "20",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "SHORT DIALOGUE / video decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "22": {
+    "inputs": {
+      "samples": [
+        "20",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "SHORT DIALOGUE / audio decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "23": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "21",
+        0
+      ],
+      "audio": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "SHORT TEST / 6.58 sec / mux",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "24": {
+    "inputs": {
+      "filename_prefix": "kody-ruby_S01-EP",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "SHORT TEST / 6.58 sec / MP4",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.0"
+    }
+  },
+  "57": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (Duration)",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "58": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "59": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 0.6,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector (Size)",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  }
+}

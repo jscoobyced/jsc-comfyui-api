@@ -10,4 +10,4 @@ then
 fi
 
 echo "Running lint"
-$DOCKER_COMPOSE run --rm node yarn --cwd /app/ lint --fix
+$DOCKER_COMPOSE run --rm node pnpm --dir /app/ lint --fix
