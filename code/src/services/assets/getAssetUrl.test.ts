@@ -54,7 +54,7 @@ describe('getAssetUrl', () => {
       AssetType.VIDEO,
     );
     expect(result).toBe(
-      '/api/view?filename=filename.mp4&subfolder=folder&type=',
+      '/api/view?filename=filename.mp4&subfolder=folder/&type=',
     );
   });
 

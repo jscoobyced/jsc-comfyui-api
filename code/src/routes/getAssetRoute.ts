@@ -13,6 +13,8 @@ export const getAssetRoute = async (
 ) => {
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   const assetUUID = (request.params?.id as unknown as string)?.split('.')[0];
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  const isSubtitle = request.query?.subtitle === 'true';
   // Check params is a UUID format
   if (
     !assetUUID ||
@@ -26,7 +28,7 @@ export const getAssetRoute = async (
     return;
   }
   // Get image from ComfyUI
-  const getAssetResponse = await getAsset(assetUUID, assetType);
+  const getAssetResponse = await getAsset(assetUUID, assetType, isSubtitle);
   // Image not ready
   if (!getAssetResponse) {
     const message = `Asset '${assetUUID}' is not yet ready.`;

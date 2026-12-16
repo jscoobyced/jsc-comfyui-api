@@ -6,6 +6,7 @@ export const getAssetUrl = (
   historyData: HistoryData,
   assetUuid: string,
   assetType: AssetType,
+  isSubtitle = false,
 ): string => {
   if (Object.keys(historyData).length === 0) {
     return '';
@@ -32,9 +33,10 @@ export const getAssetUrl = (
           const videos = output[key].images;
           for (const video of videos) {
             const filename = encodeURIComponent(video.filename);
+            const subtitleFolder = isSubtitle ? 'subtitled' : '';
             const subfolder = video.subFolder
-              ? encodeURIComponent(video.subFolder)
-              : '';
+              ? encodeURIComponent(video.subFolder) + '/' + subtitleFolder
+              : subtitleFolder;
             const type = video.type ? encodeURIComponent(video.type) : '';
             const path = `/api/view?filename=${filename}&subfolder=${subfolder}&type=${type}`;
             log(`Found asset ${path} for UUID ${assetUuid}`);
