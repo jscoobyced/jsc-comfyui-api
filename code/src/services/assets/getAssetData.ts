@@ -12,11 +12,7 @@ export const getAssetData = async (
   }
   const historyResult = await getHistory(comfyuiUrl, assetUUID);
   const assetFileData = getAssetFileData(historyResult, assetUUID);
-  if (
-    !assetFileData.filename ||
-    !assetFileData.subFolder ||
-    !assetFileData.type
-  ) {
+  if (!assetFileData.filename || !assetFileData.type) {
     log(`No data found for UUID ${assetUUID}`);
     return { filename: '', subFolder: '', type: '' };
   }
